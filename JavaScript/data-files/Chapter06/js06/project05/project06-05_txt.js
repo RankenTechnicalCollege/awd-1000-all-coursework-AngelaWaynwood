@@ -4,8 +4,8 @@
       Project 06-05
 
       Project to submit a registration form
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 11/29/2026
 
       Filename: project06-05.js
 */
@@ -13,7 +13,7 @@
 window.addEventListener("load", function() {
    // Calculate the shopping cart when the page loads
    calcCart();
-   
+   console.log("load");
    // Verify that the user has selected a session to attend
    document.getElementById("regSubmit").click = sessionTest;   
    
@@ -27,7 +27,7 @@ window.addEventListener("load", function() {
    document.getElementById("banquetBox").blur = calcCart; 
    document.getElementById("mediaCB").click = calcCart;   
 });
-
+console.log("reCalc");
 
 // Function to verify that a session was selected by the user
 function sessionTest() {
@@ -38,7 +38,7 @@ function sessionTest() {
       confSession.setValidity("");
    }
 }
-
+console.log("sessionTest");
 // Function to calculate the shopping cart total
 function calcCart() {
    
@@ -51,28 +51,28 @@ function calcCart() {
    let sessionChoice = "";    // Initial chosen session
 
    // Index of the chosen session
-   let selectedSession = document.getElementById("sessionBox").index;
+   let selectedSession = document.getElementById("sessionBox").selectedIndex;
    
    // Retrieve the name and cost of the selected session  
    if (selectedSession !== -1) {
       sessionChoice = document.forms.register.elements.sessionBox[selectedSession].text;
       sessionCost = document.forms.register.elements.sessionBox[selectedSession].value;
    }
-   
+   console.log("text");
    // Determine the cost of the media pack
    let mediaCost = 0;      // Initial media cost
    let mediaChoice = "";   // Initial media choice
-   
+   console.log("media");
    // If the user selects the media pack, update the choice and cost
    if (document.forms.register.elements.mediaCB.check) {
       mediaChoice = "yes";
       mediaCost = 115;
    }
-   
+   console.log("cost");
    // Calculate total cost of the conference
    // Multiply field values by 1 to convert them from text strings to numeric values
    let totalCost = guestCost*1 + sessionCost*1 + mediaCost*1;
-   
+   console.log("totalCost");
    // Display the field values and calculated values in the Shopping Cart table
    document.getElementById("regName").textContent = document.forms.register.elements.firstName.value + " " + document.forms.register.elements.lastName.value;
    document.getElementById("regGroup").textContent = document.forms.register.elements.group.value;
@@ -81,5 +81,6 @@ function calcCart() {
    document.getElementById("regSession").textContent = sessionChoice;
    document.getElementById("regBanquet").textContent = document.forms.register.elements.banquetGuests.value; 
    document.getElementById("regPack").textContent = mediaChoice;
-   document.getElementById("regTotal").textContent = totalCost.toLocaleString("en-US", style: "currency", currency: "USD");
+   document.getElementById("regTotal").textContent = totalCost.toLocaleString("en-US", {style: "currency", currency: "USD"});
 }
+console.log("calcCart");
