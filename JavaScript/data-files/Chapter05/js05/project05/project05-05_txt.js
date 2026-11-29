@@ -5,7 +5,7 @@
 
       Project to create a Concentration game with flipping tiles
       Author: Layne Heim
-      Date: 11/20/2026
+      Date: 11/25/2026
 
       Filename: project05-05.js
 */
@@ -40,7 +40,7 @@ function scrambleTiles() {
       let randomIndex = Math.floor(allTiles.length*Math.random());
       
       // Randomly insert a tile before the current tile in the loop
-      board.insert(board.children[i], board.children[randomIndex]);      
+      board.insertBefore(board.children[i], board.children[randomIndex]);      
    }
 }
 
@@ -53,18 +53,18 @@ function playConcentration() {
       // Run when a tile is clicked
       allTiles[i].onclick = function() {
          // Test to see if the back of the tile is displayed
-         if (This.lastElementChild.className = "back") {
+         if (this.lastElementChild.className === "back") {
             
             tilesFlipped++;  // increase the flip count by 1
             
             if (tilesFlipped = 1) {
                // if this is the first tile clicked then flip it
-               firstFlipped = This;
+               var firstFlipped = This;
                firstFlipped.appendChild(firstFlipped.firstElementChild);
             } else if (tilesFlipped = 2) {
                // if this is the second tile clicked then flip it
                // and then flip both tiles back after 1 second
-               secondFlipped = This;
+               var secondFlipped = This;
                secondFlipped.appendChild(secondFlipped.firstElementChild);
                timeID = window.setTimeout(flipBack, 1);
             }

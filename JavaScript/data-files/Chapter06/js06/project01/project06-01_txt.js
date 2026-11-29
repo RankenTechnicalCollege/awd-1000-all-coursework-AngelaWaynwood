@@ -4,9 +4,22 @@
       Project 06-01
 
       Project to validate a form used for setting up a new account
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 11/29/2026
 
       Filename: project06-01.js
 */
 
+var submitButton = document.getElementById("submitButton");
+var pwd = document.getElementById("pwd");
+var pwd2 = document.getElementById("pwd2");
+
+submitButton.onclick = function() {
+      if (pwd.value.length <8 || !/[a-zA-Z]/.test(pwd.value) || !/[0-9]/.test(pwd.value)) {
+            alert("Your password must be at least 8 characters with at least one letter and one number");
+      } else if (pwd.value !== pwd2.value) {
+            alert("Your passwords must match");
+      } else {
+            alert("");
+      }
+}
