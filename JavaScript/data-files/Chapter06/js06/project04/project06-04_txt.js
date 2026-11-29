@@ -4,8 +4,8 @@
       Project 06-04
 
       Project to turn a selection list into a selection of hypertext links
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 11/29/2026
 
       Filename: project06-04.js
 */
@@ -60,3 +60,31 @@ model.onchange = function() {
    }     
 }
 
+function showAll(selectList) {
+   var options = selectList.options;
+   var optionLength = options.length;
+
+   for(var i = 0; i < optionLength; i++) {
+      options[i].style.display = "block";
+   }
+}
+
+function filterSelect(selectList, category) {
+   var options = selectList.options;
+   var optionLength = options.length;
+
+   for (var i = 0; i < optionLength; i++) {
+      if (options[i].className === category) {
+         options[i].style.display = "block";
+      } else {
+         options[i].style.display = "none";
+      }
+   }
+}
+
+document.getElementById("selectVehicle").onclick = function() {
+   document.getElementById("vehicle").textContent = 
+   make.options[make.selectedIndex].text + " " +
+   model.options[model.selectedIndex].text + " " +
+   trim.options[trim.selectedIndex].text + " "
+};
