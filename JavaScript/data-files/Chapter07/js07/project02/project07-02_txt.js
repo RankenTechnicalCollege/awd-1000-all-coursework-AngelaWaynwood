@@ -29,24 +29,18 @@ let deck = [];
 
 document.getElementById("deal").onclick = function() {   
    function newDeck() {
-      let deck = deckStr.split(",");
-      deck.sort(shuffle);
-
-      function shuffle(a, b) {
+      deck = deckStr.split(",");
+      deck.sort((a, b) => {
             return 0.5 - Math.random();
-      }
-   }
+      });
+}
 
    for (let i = 0; i < cards.length; i++) {
       if (deck.length === 0) {
             newDeck();
       }
-
+      console.log(deck)
       cards[i].textContent = deck.pop();
       cardsLeft.textContent = deck.length;
+      }
 }
-}
-
-
-
-            

@@ -4,8 +4,8 @@
       Project 07-05
 
       Project to compare the distribution of word lengths between two authors
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 11/29/2026
 
       Filename: project07-05.js
 */
