@@ -15,7 +15,7 @@ window.addEventListener("load", function() {
    calcCart();
    console.log("load");
    // Verify that the user has selected a session to attend
-   document.getElementById("regSubmit").click = sessionTest;   
+   document.getElementById("regSubmit").onclick = sessionTest;   
    
    // Recalculate the shopping chart when any field loses the focus
    document.getElementById("fnBox").blur = calcCart;
@@ -23,19 +23,19 @@ window.addEventListener("load", function() {
    document.getElementById("groupBox").blur = calcCart;   
    document.getElementById("mailBox").blur = calcCart;   
    document.getElementById("phoneBox").blur = calcCart;   
-   document.getElementById("sessionBox").change = calcCart;   
+   document.getElementById("sessionBox").onchange = calcCart;   
    document.getElementById("banquetBox").blur = calcCart; 
-   document.getElementById("mediaCB").click = calcCart;   
+   document.getElementById("mediaCB").onclick = calcCart;   
 });
 console.log("reCalc");
 
 // Function to verify that a session was selected by the user
 function sessionTest() {
    var confSession = document.getElementById("sessionBox");
-   if (confSession.selectedIndex === -1) {
-      confSession.setValidity("Select a Session Package");
+   if (confSession.selectedIndex === "") {
+      confSession.setCustomValidity("Select a Session Package");
    } else {
-      confSession.setValidity("");
+      confSession.setCustomValidity("");
    }
 }
 console.log("sessionTest");
@@ -64,7 +64,7 @@ function calcCart() {
    let mediaChoice = "";   // Initial media choice
    console.log("media");
    // If the user selects the media pack, update the choice and cost
-   if (document.forms.register.elements.mediaCB.check) {
+   if (document.forms.register.elements.mediaCB.checked) {
       mediaChoice = "yes";
       mediaCost = 115;
    }
