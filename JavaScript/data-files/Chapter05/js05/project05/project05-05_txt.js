@@ -34,16 +34,15 @@ window.addEventListener("load", playConcentration)
 
 // Function that scrambles the order of the tiles within the board
 function scrambleTiles() {
-   for (let i = 0; i <= allTiles.length; i++) {
+   for (let i = 0; i < allTiles.length; i++) {
       
       // Random index integer from 0 to the number of tiles minus 1
       let randomIndex = Math.floor(allTiles.length*Math.random());
       
-      // Randomly insert a tile before the current tile in the loop
-      board.insertBefore(board.children[i], board.children[randomIndex]);      
+      // Randomly insert a tile before the current tile in the loop   
+      board.insertBefore(board.children[i], board.children[randomIndex]); 
    }
 }
-
 
 // Function that sets up the game play
 function playConcentration() {
@@ -59,12 +58,12 @@ function playConcentration() {
             
             if (tilesFlipped = 1) {
                // if this is the first tile clicked then flip it
-               var firstFlipped = This;
+               firstFlipped = this;
                firstFlipped.appendChild(firstFlipped.firstElementChild);
             } else if (tilesFlipped = 2) {
                // if this is the second tile clicked then flip it
                // and then flip both tiles back after 1 second
-               var secondFlipped = This;
+               secondFlipped = this;
                secondFlipped.appendChild(secondFlipped.firstElementChild);
                timeID = window.setTimeout(flipBack, 1);
             }

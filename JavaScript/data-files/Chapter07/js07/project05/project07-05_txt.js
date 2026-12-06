@@ -13,7 +13,7 @@
 // Onchange event handler to load an external file for author 1
 document.getElementById("button1").onchange = function() {
    // Retrieve the selected file for author 1
-   let file = this.file[0];
+   let file = this.files[0];
    let doc = document.getElementById("document1");
    let count = document.getElementById("count1");
    
@@ -24,7 +24,7 @@ document.getElementById("button1").onchange = function() {
 // Onchange event handler to load an external file for author 2
 document.getElementById("button2").onchange = function() {
    // Retrieve the selected file for author 2
-   let file = this.file[0];
+   let file = this.files[0];
    let doc = document.getElementById("document2");
    let count = document.getElementById("count2");
    
@@ -38,11 +38,11 @@ document.getElementById("button2").onchange = function() {
 
 function generateWordFreq(inputFile, outputDoc, outputCount) {
    // Read the contents of the selected file
-   let fr = new Reader();
-   fr.read(inputFile); 
+   let fr = new FileReader();
+   fr.readAsText(inputFile); 
 
    // Once the file has finished loading, display the document in the page
-   fr.onload=function() { 
+   fr.onload = function() { 
       outputDoc.innerHTML = fr.result;
       
       // Store the text content of the output document
@@ -52,7 +52,7 @@ function generateWordFreq(inputFile, outputDoc, outputCount) {
       let alphaRegx = "/[^a-zA-Z\s]/g";
       sourceText = sourceText.replace(alphaRegx, "");  
 
-      // Split the text into an array at each occurence of one or more whitespace characters
+      // Split the text into an array at each occurrence of one or more whitespace characters
       let words = sourceText.split(/\s+/); 
 
       // Initial frequency array for words of 1 to 15 characters in length

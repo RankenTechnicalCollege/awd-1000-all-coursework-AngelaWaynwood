@@ -4,8 +4,8 @@
       Project 08-02
 
       Project to add balls bouncing within a container
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 12/04/2026
 
       Filename: project08-02.js
 */
@@ -16,11 +16,12 @@ const BOX_HEIGHT = 400; // height of the container in pixels
 const BOX_WIDTH = 800;  // width of the container in pixels
 
 /*--------------- Object Code --------------------*/
-
-
-
-
-
+let box = {
+   width: BOX_WIDTH,
+   height: BOX_HEIGHT,
+   xPos: 0,
+   yPos: 0
+};
 
 
 /*---------------Interface Code -----------------*/
