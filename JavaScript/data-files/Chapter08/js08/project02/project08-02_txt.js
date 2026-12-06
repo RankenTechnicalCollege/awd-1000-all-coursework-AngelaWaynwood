@@ -23,6 +23,25 @@ let box = {
    yPos: 0
 };
 
+function ball(size) {
+   this.radius = size;
+   this.xPos = null;
+   this.yPos = null;
+   this.xVelocity = null;
+   this.yVelocity = null;
+}
+
+ball.prototype.moveWithin =function(container) {
+   ballTop = this.yPos;
+   ballLeft = this.xPos;
+   ballBottom = this.yPos + this.radius;
+   ballRight = this.xPos + this.radius;
+
+   if (ballTop < 0 || ballBottom > container.height) {
+      container.yPos += this.yVelocity;
+      this.yVelocity = -this.yVelocity;
+   }
+}
 
 /*---------------Interface Code -----------------*/
 

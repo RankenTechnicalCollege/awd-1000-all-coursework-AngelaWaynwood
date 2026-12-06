@@ -49,7 +49,7 @@ function generateWordFreq(inputFile, outputDoc, outputCount) {
       let sourceText = outputDoc.innerHTML;
       
       // Remove any character that is not alphabetic or whitespace
-      let alphaRegx = "/[^a-zA-Z\s]/g";
+      let alphaRegx = /[^a-zA-Z\s]/g;
       sourceText = sourceText.replace(alphaRegx, "");  
 
       // Split the text into an array at each occurrence of one or more whitespace characters
@@ -60,11 +60,11 @@ function generateWordFreq(inputFile, outputDoc, outputCount) {
       let freqs = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
       // Loop through every word in the words array
-      for (let i = 0; i <= words.length; i++) {
+      for (let i = 0; i < words.length; i++) {
          
          // If a word has 15 or more characters, add it to the count
          // of words in the array with index 15
-         if (words[i].length >= 15) {
+         if (words[i].length === 15) {
             freqs[15]++;
          } else {
             // Add to the count of words of length i by increasing
@@ -82,7 +82,7 @@ function generateWordFreq(inputFile, outputDoc, outputCount) {
       for (let i = 1; i <= 15; i++) {
          // Calculate the percent of words of each length
          // Display the frequency to 1 decimal place
-         let percent = (totalWords/freqs[i]*100).toFixed(1)+"%"
+         let percent = (freqs[i]/totalWords*100).toFixed(1)+"%"
          outputPara[i - 1].textContent = percent;
       }      
       
