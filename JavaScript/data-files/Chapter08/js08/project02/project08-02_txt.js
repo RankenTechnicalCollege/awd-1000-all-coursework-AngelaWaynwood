@@ -41,6 +41,9 @@ ball.prototype.moveWithin =function(container) {
       container.yPos += this.yVelocity;
       this.yVelocity = -this.yVelocity;
    }
+   if (ballLeft < 0 || ballRight > container.width) {
+      
+   }
 }
 
 /*---------------Interface Code -----------------*/
