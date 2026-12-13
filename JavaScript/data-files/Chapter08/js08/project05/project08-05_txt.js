@@ -24,7 +24,7 @@ let whiteBox = document.getElementById("whiteBox");       // box containing capt
 let titleBox = document.getElementById("title");          // h1 heading for game title
 let descBox = document.getElementById("description");     // paragraph for game description
 
-getLogButton.onchange = function() {
+getLogButton.onclick = function() {
    // Retrieve information about the selected file
    let JSONfile = this.files[0];
    
@@ -36,7 +36,8 @@ getLogButton.onchange = function() {
    // and store the contents in the game object literal
    fr.onload=function(){ 
       // Load data from the JSON file into the game object
-      let game = json.parse(fr.result);
+      let game = JSON.parse(fr.result);
+      game.move = -1;
       
       titleBox.textContent = game.title;
       descBox.textContent = game.description;
@@ -44,7 +45,7 @@ getLogButton.onchange = function() {
       writeMoveLog(game.moves);
       
       // Create a new chess set object
-      let mySet = chessSet(game);
+      let mySet = new chessSet(game);
       
       setupBoard(mySet);
       
@@ -156,7 +157,7 @@ function showNextBoard(game) {
    
    // Perform a queenside castle
    function queenSideCastle() {
-      if (game.move % 2 === 1) {  // white queenside castle
+      if (game.move % 2 === 0) {  // white queenside castle
          moveCell("e1", "c1");
          moveCell("a1", "d1");
       } else {                    // black queenside castle

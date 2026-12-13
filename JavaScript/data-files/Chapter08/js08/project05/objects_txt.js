@@ -4,18 +4,18 @@
       Project 08-05
 
       Chess Objects used for Chess Games
-      Author: 
-      Date:   
+      Author: Layne Heim
+      Date: 12/13/2026
 
       Filename: project08-05.js
 */
 
 // Constructor Function for Chess Piece
-function piece(color, rank) {
-   color = color;    // the color of the piece (white or black)
-   rank = rank;      // the piece rank (Pawn, Knight, Bishop, Rook, Queen, King)
-   square = null;    // the square the piece occupies
-   image = null;     // stores the HTML code representing the image of the piece
+function Piece(color, rank) {
+   this.color = color;    // the color of the piece (white or black)
+   this.rank = rank;      // the piece rank (Pawn, Knight, Bishop, Rook, Queen, King)
+   this.square = null;    // the square the piece occupies
+   this.image = null;     // stores the HTML code representing the image of the piece
 }
 
 // Constructor Function for a Chess Set
