@@ -32,19 +32,25 @@ function ball(size) {
 }
 
 ball.prototype.moveWithin =function(container) {
-   ballTop = this.yPos;
-   ballLeft = this.xPos;
-   ballBottom = this.yPos + this.radius;
-   ballRight = this.xPos + this.radius;
+   let ballTop = this.yPos;
+   let ballLeft = this.xPos;
+   let ballBottom = this.yPos + this.radius;
+   let ballRight = this.xPos + this.radius;
 
+   
    if (ballTop < 0 || ballBottom > container.height) {
       container.yPos += this.yVelocity;
       this.yVelocity = -this.yVelocity;
    }
    if (ballLeft < 0 || ballRight > container.width) {
-      
+      container.xPos += this.xVelocity;
+      this.xVelocity = -this.xVelocity;
    }
-}
+
+      this.yPos += this.yVelocity;
+      this.xPos += this.xVelocity;
+   
+};
 
 /*---------------Interface Code -----------------*/
 
@@ -59,7 +65,7 @@ boxImage.style.left = "0px"
 let addBall = document.getElementById("addBall");
 
 addBall.onclick = function() {
-      
+
    let ballImage = document.createElement("div");
    ballImage.className = "ball";
    ballImage.style.width = BALL_RADIUS + "px";
@@ -69,7 +75,19 @@ addBall.onclick = function() {
    // Append the ball image to the box
    boxImage.appendChild(ballImage);     
    
-   
+   var newBall = new ball(BALL_RADIUS);
+   newBall.yPos = (BOX_HEIGHT - BALL_RADIUS)/2; 
+   newBall.xPos = (BOX_WIDTH - BALL_RADIUS)/2;
+   newBall.yVelocity = rand(-10, 10);
+   newBall.xVelocity = rand(-10, 10);
+
+   window.setInterval(function() {
+      newBall.moveWithin(box);
+      ballImage.style.top = newBall.yPos + "px";
+      ballImage.style.left = newBall.xPos + "px";
+      boxImage.style.top = box.yPos + "px";
+      boxImage.style.left = box.xPos + "px";
+   }, 25);
    
 };
 
@@ -77,5 +95,5 @@ addBall.onclick = function() {
 /* Function to return a random value between minVal and maxValue */
 function rand(minVal, maxVal) {
    let size = maxVal - minVal + 1;
-   return minVal + size*Math.random();
+   return minVal + (size*Math.random());
 }
