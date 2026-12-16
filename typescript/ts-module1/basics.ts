@@ -19,7 +19,7 @@ console.log(averageGrade(courseGrades));
 let price = 19.99;
 price = 19.99;
  
-function double(n) {
+function double(n: number) {
   return n * 2;
 }
  
