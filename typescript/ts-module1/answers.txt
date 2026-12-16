@@ -1,0 +1,11 @@
+1. 
+
+2. The difference between any and unknown is that any removes type checks.
+ Unknown is safer because typescript forces you to check the type, such as using typeof, before you can use the value.
+
+3. It means that Typescript catches any errors in your code before running the program. Unlike with JavaScript, where you just run the program and hope it works,
+ Typescript will let you know if there is something wrong before the program is ever run.
+
+4. A tuple is a fixed-length array. Each position has a known type which is useful when dealing with key-value pairs or coordinate points.
+
+5. strict: true turns on bug-catching checks. A real project would want it turned on because it helps catch bugs in the code.
