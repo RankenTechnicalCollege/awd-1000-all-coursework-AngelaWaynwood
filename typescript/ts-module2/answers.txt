@@ -1,0 +1,6 @@
+1. ? means that a parameter is optional.
+  greeting?: string  will have a type of string | undefined.
+
+2. Type cannot be re-opened to add new properties while interface is always extendable.
+    When it comes to type and interface, using them is mainly based on preference. I would use
+    interface until typescript tells me that I need to use type.
