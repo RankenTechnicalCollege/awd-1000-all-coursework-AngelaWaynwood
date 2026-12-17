@@ -1,0 +1,5 @@
+1. Type narrowing is when Typescript makes a broad type into one that is more specific based on runtime checks.
+    Typeof checks help determine which type a variable is currently. This allows Typescript to safely work with that type.
+
+2. A generic type parameter, like <T> makes it to were the code can work for different types without having to repeat code for each one.
+  This is useful because it helps simplify the code that is written and makes things easier to read and understand.
